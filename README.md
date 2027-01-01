@@ -4,7 +4,7 @@ Training data and networks for Skud Pai Sho bots, shared so everyone's bots can 
 
 ## SkudZero self-play data, generations 0–37
 
-**Download:** `skudzero_data_gen0-37.zip` from the [Releases page](https://github.com/TyceG/pai-sho-training-data/releases) (about 650 MB; too big for normal repository files).
+**Download:** [skudzero_data_gen0-37.zip](https://github.com/TyceG/pai-sho-training-data/releases/download/skudzero-gen0-37/skudzero_data_gen0-37.zip) (220 MB zipped, 650 MB unzipped), also on the [Releases page](https://github.com/TyceG/pai-sho-training-data/releases).
 
 About 3.7 million positions from SkudZero's self-play. One position per 176-byte record in `.bin` files.
 These are SkudZero's own games, not games between rule-based bots.
