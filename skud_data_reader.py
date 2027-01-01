@@ -26,7 +26,11 @@ def xy_of_index(l): return (l % 19 - 9, l // 19 - 9)   # moves use a 19x19 index
 
 def load(path):
     files = sorted(glob.glob(os.path.join(path, "*.bin"))) if os.path.isdir(path) else [path]
-    return np.concatenate([np.fromfile(f, np.uint8).reshape(-1, REC) for f in files]) if files else np.zeros((0, REC), np.uint8)
+    parts = []
+    for f in files:
+        b = np.fromfile(f, np.uint8); b = b[: len(b) // REC * REC]   # ignore a cut-off record at the end (a file copied while being written)
+        parts.append(b.reshape(-1, REC))
+    return np.concatenate(parts) if parts else np.zeros((0, REC), np.uint8)
 
 def tile_name(i, r):
     own, k = i // 24, i % 24
